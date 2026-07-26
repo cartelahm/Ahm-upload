@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <meta name="description" content="<%= description %>" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="<%= title %>" />
+  <meta property="og:description" content="<%= description %>" />
+  <meta property="og:locale" content="fa_IR" />
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' && bodyClass ? bodyClass : '' %>">
+  <div class="bg-blob blob-1" data-parallax="1.1"></div>
+  <div class="bg-blob blob-2" data-parallax="0.7"></div>
+  <div class="bg-blob blob-3" data-parallax="1.4"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-sparkles" id="sparkles"></div>
+  <div class="spotlight" id="spotlight"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">◆</span>
+        <span><%= siteName %></span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div id="flash-wrap">
+        <% if (typeof successMsg !== 'undefined' && successMsg && successMsg.length) { %>
+          <% successMsg.forEach(function(m) { %>
+            <div class="alert alert-success">✓ <%= m %></div>
+          <% }); %>
+        <% } %>
+        <% if (typeof errorMsg !== 'undefined' && errorMsg && errorMsg.length) { %>
+          <% errorMsg.forEach(function(m) { %>
+            <div class="alert alert-error">✕ <%= m %></div>
+          <% }); %>
+        <% } %>
+      </div>
